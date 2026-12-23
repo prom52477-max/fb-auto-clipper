@@ -1,0 +1,15 @@
+[Unit]
+Description=24/7 YouTube-to-Facebook Viral Reels Auto Clipper
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/fb_auto_clipper
+ExecStart=/usr/bin/python3 /opt/fb_auto_clipper/run_pipeline.py --daemon
+Restart=always
+RestartSec=30
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target

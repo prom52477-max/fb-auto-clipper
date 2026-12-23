@@ -1,0 +1,35 @@
+# Environment & secrets
+.env
+*.env
+!config.example.env
+*cookie*
+*.pem
+*.key
+
+# Heavy media & generated outputs
+work/
+queue/
+*.mp4
+*.webm
+*.mkv
+*.mov
+*.avi
+*.m4a
+*.wav
+*.png
+*.jpg
+*.jpeg
+!docs/*.png
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.log
