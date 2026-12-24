@@ -16,8 +16,24 @@ import subprocess
 from PIL import Image, ImageDraw, ImageFont
 from scene_analyzer import check_upscale
 
-FONT_PATH = "/home/pormzaxdth/.local/share/fonts/Kanit-Bold.ttf"
-SFX_DIR = "/home/pormzaxdth/ดาวน์โหลด/tt/fb_auto_clipper/sfx"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+def _find_font():
+    env_font = os.environ.get("REEL_FONT_PATH")
+    candidates = [
+        env_font,
+        os.path.join(BASE_DIR, "fonts", "Kanit-Bold.ttf"),
+        "/home/pormzaxdth/.local/share/fonts/Kanit-Bold.ttf",
+        "/usr/share/fonts/truetype/kanit/Kanit-Bold.ttf",
+        "/usr/share/fonts/truetype/tlwg/Garuda-Bold.ttf",
+    ]
+    for p in candidates:
+        if p and os.path.isfile(p):
+            return p
+    return candidates[2]
+
+FONT_PATH = _find_font()
+SFX_DIR = os.environ.get("REEL_SFX_DIR", os.path.join(BASE_DIR, "sfx"))
 
 SFX_LIB = {
     "impact": os.path.join(SFX_DIR, "mixkit_impact_1.mp3"),
